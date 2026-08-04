@@ -1,0 +1,356 @@
+body{
+    background:#f4f7fb;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+.sidebar{
+    width:260px;
+    min-height:100vh;
+    background:#1e293b;
+    color:white;
+    display:flex;
+    flex-direction:column;
+}
+
+.sidebar-header{
+    text-align:center;
+    padding:30px 15px;
+}
+
+.sidebar a{
+    color:#d1d5db;
+    text-decoration:none;
+    padding:14px 22px;
+    display:block;
+    transition:.3s;
+}
+
+.sidebar a:hover{
+    background:#334155;
+    color:white;
+    padding-left:28px;
+}
+
+.sidebar-footer{
+    margin-top:auto;
+    padding:20px;
+}
+
+.content{
+    flex:1;
+    min-height:100vh;
+}
+
+.welcome-card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.dashboard-card{
+    border-radius:15px;
+    color:white;
+    text-align:center;
+    padding:30px 20px;
+    transition:.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.dashboard-card:hover{
+    transform:translateY(-6px);
+}
+
+.dashboard-card i{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+}
+
+.table{
+    margin-bottom:0;
+}
+
+.table thead{
+    background:#0d6efd;
+    color:white;
+}
+
+.badge{
+    padding:8px 12px;
+    font-size:13px;
+}
+
+.btn{
+    border-radius:10px;
+}
+/* Dashboard Card Colors */
+
+.card-total{
+    background:linear-gradient(135deg,#0d6efd,#4dabf7);
+    color:white;
+}
+
+.card-approved{
+    background:linear-gradient(135deg,#198754,#43c463);
+    color:white;
+}
+
+.card-pending{
+    background:linear-gradient(135deg,#ffc107,#ffdb58);
+    color:#212529;
+}
+
+.card-rejected{
+    background:linear-gradient(135deg,#dc3545,#ff6b6b);
+    color:white;
+}
+
+.card-download{
+    background:linear-gradient(135deg,#6f42c1,#9775fa);
+    color:white;
+}
+
+
+.card-top{
+    background:linear-gradient(135deg,#212529,#495057);
+    color:white;
+}
+
+/* Hover Effect */
+
+.card-total,
+.card-approved,
+.card-pending,
+.card-rejected,
+.card-download,
+.card-top{
+
+    transition:0.3s;
+    border:none;
+    border-radius:15px;
+}
+
+.card-total:hover,
+.card-approved:hover,
+.card-pending:hover,
+.card-rejected:hover,
+.card-download:hover,
+.card-top:hover{
+
+    transform:translateY(-8px);
+    box-shadow:0 12px 25px rgba(0,0,0,.25);
+
+}
+/* =========================================
+   Dashboard Card Hover Effects
+========================================= */
+
+.card{
+    transition: all 0.35s ease;
+    border-radius: 18px;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.18);
+}
+
+/* Workspace Cards */
+
+.card .bi{
+    transition: all .35s ease;
+}
+
+.card:hover .bi{
+    transform: scale(1.18);
+}
+
+/* Dashboard Numbers */
+
+.card h2{
+    transition: .35s;
+}
+
+.card:hover h2{
+    color:#0d6efd;
+}
+
+/* Dashboard Titles */
+
+.card h4,
+.card h5{
+    transition:.35s;
+}
+
+.card:hover h4,
+.card:hover h5{
+    letter-spacing:.5px;
+}
+
+/* Mouse Cursor */
+
+.card{
+    cursor:pointer;
+}
+.workspace-card:hover{
+
+    background: linear-gradient(135deg,#ffffff,#f4f8ff);
+
+}
+
+.workspace-card:hover h4{
+
+    color:#0d6efd;
+
+}
+/* ==========================
+   Modern Sidebar
+========================== */
+
+.sidebar{
+    width:280px;
+    height:100vh;
+    background:#16213E;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:25px 18px;
+    box-shadow:4px 0 18px rgba(0,0,0,.15);
+
+    overflow-y:auto;
+    overflow-x:hidden;
+}
+
+.sidebar-logo{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.logo-circle{
+    width:70px;
+    height:70px;
+    margin:auto;
+    border-radius:20px;
+    background:#2563EB;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    color:#fff;
+    margin-bottom:15px;
+}
+
+.sidebar-logo h3{
+    color:#fff;
+    font-size:28px;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+.sidebar-logo p{
+    color:#B8C1D1;
+    font-size:14px;
+}
+
+.menu-title{
+    color:#8EA0C4;
+    text-transform:uppercase;
+    font-size:11px;
+    font-weight:700;
+    margin:25px 10px 10px;
+    letter-spacing:1px;
+}
+
+.sidebar-menu a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:#E5E7EB;
+    padding:12px 15px;
+    border-radius:12px;
+    margin-bottom:6px;
+    transition:.3s;
+    font-size:16px;
+    font-weight:500;
+}
+
+.sidebar-menu a i{
+    font-size:20px;
+}
+
+.sidebar-menu a:hover{
+    background:#2563EB;
+    color:#fff;
+    transform:translateX(5px);
+}
+
+.sidebar-menu a.active{
+    background:#2563EB;
+    color:#fff;
+}
+
+.sidebar-user{
+    border-top:1px solid rgba(255,255,255,.1);
+    padding-top:20px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.user-avatar{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:#2563EB;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:18px;
+    color:#fff;
+}
+
+.sidebar-user small{
+    color:#AAB4C8;
+    display:block;
+}
+
+.sidebar-user strong{
+    color:#fff;
+}
+
+.content{
+    margin-left:280px;
+    width:calc(100% - 280px);
+    padding:20px;
+}
+/* Chrome, Edge */
+
+.sidebar::-webkit-scrollbar{
+    width:6px;
+}
+
+.sidebar::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+    background:#35508c;
+    border-radius:20px;
+}
+
+/* Firefox */
+
+.sidebar{
+    scrollbar-width:thin;
+    scrollbar-color:#35508c transparent;
+}

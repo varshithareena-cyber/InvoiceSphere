@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Generated Invoices{% endblock %}
+
+{% block content %}
+
+<div class="d-flex">
+
+    {% include "sidebar.html" %}
+
+    <div class="content p-4">
+
+        <div class="container-fluid">
+
+            <div class="welcome-card mb-4">
+
+                <h2>
+                    <i class="bi bi-receipt-cutoff"></i>
+                    Generated Invoices
+                </h2>
+
+                <p class="text-muted">
+                    View all generated invoices
+                </p>
+
+            </div>
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover">
+
+                            <thead class="table-primary">
+
+                                <tr>
+
+                                    <th>Invoice No</th>
+                                    <th>Customer</th>
+                                    <th>Vendor</th>
+                                    <th>Date</th>
+                                    <th>Subtotal</th>
+                                    <th>GST</th>
+                                    <th>Grand Total</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            {% for invoice, customer, vendor in invoices %}
+
+                                <tr>
+
+                                    <td>{{ invoice.InvoiceNumber }}</td>
+
+                                    <td>{{ customer }}</td>
+
+                                    <td>{{ vendor }}</td>
+
+                                    <td>{{ invoice.InvoiceDate }}</td>
+
+                                    <td>{{ invoice.SubTotal }}</td>
+
+                                    <td>{{ invoice.GSTAmount }}</td>
+
+                                    <td>{{ invoice.GrandTotal }}</td>
+                                
+                                   <td>
+
+    {% if invoice.Status == "Approved" %}
+
+        <span class="badge bg-success">
+            Approved
+        </span>
+
+    {% elif invoice.Status == "Pending" %}
+
+        <span class="badge bg-warning text-dark">
+            Pending
+        </span>
+
+    {% else %}
+
+        <span class="badge bg-danger">
+            Rejected
+        </span>
+
+    {% endif %}
+
+</td>
+
+<td>
+
+    <a href="/view_invoice/{{ invoice.InvoiceID }}"
+       class="btn btn-success btn-sm">
+
+        <i class="bi bi-eye"></i>
+
+    </a>
+
+</td>
+
+</tr>
+
+                            {% else %}
+
+                                <tr>
+
+                                    <td colspan="9" class="text-center">
+
+                                        No Invoices Found
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

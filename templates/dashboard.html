@@ -1,0 +1,502 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<div class="d-flex">
+
+    {% include "sidebar.html" %}
+
+    <div class="content">
+
+        <div class="container-fluid p-4">
+
+            <!-- Home Welcome -->
+
+            <div class="card shadow border-0 rounded-4 mb-5">
+
+                <div class="card-body p-4">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-md-8">
+
+                            <h2 class="fw-bold">
+
+                                Welcome Home, {{ username }} 👋
+
+                            </h2>
+
+                            <h4 class="text-primary mt-3">
+
+                                InvoiceSphere
+
+                            </h4>
+
+                            <p class="text-muted mb-2">
+
+                                Smart Enterprise Invoice Platform
+
+                            </p>
+
+                            <p class="text-secondary">
+
+                                Manage invoices, customers, vendors, analytics and invoice processing from one place.
+
+                            </p>
+
+                            <span class="badge bg-primary">
+
+                                {{ role }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-4 text-end">
+
+                            <i class="bi bi-house-door-fill display-1 text-primary"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ==========================================
+                 Business Overview
+            ========================================== -->
+            <!-- ==========================================
+     Business Overview
+========================================== -->
+
+<h3 class="fw-bold mb-4">
+
+    <i class="bi bi-bar-chart-fill"></i>
+
+    Business Overview
+
+</h3>
+
+<div class="row g-4 mb-5">
+
+    <!-- Total Invoices -->
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-files fs-1 text-primary"></i>
+
+                <h5 class="mt-3">
+                    Total Invoices
+                </h5>
+
+                <h2>{{ total }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Approved -->
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-check-circle-fill fs-1 text-success"></i>
+
+                <h5 class="mt-3">
+                    Approved
+                </h5>
+
+                <h2>{{ approved }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Pending -->
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-hourglass-split fs-1 text-warning"></i>
+
+                <h5 class="mt-3">
+                    Pending
+                </h5>
+
+                <h2>{{ pending }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Rejected -->
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-x-circle-fill fs-1 text-danger"></i>
+
+                <h5 class="mt-3">
+                    Rejected
+                </h5>
+
+                <h2>{{ rejected }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Revenue -->
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-currency-rupee fs-1 text-success"></i>
+
+                <h5 class="mt-3">
+                    Revenue
+                </h5>
+
+                <h2>
+                    ₹ {{ "%.2f"|format(revenue) }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Customers -->
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-people-fill fs-1 text-info"></i>
+
+                <h5 class="mt-3">
+                    Customers
+                </h5>
+
+                <h2>{{ customers }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Vendors -->
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-building fs-1 text-secondary"></i>
+
+                <h5 class="mt-3">
+                    Vendors
+                </h5>
+
+                <h2>{{ vendors }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Generated -->
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card shadow border-0 rounded-4 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-file-earmark-check fs-1 text-primary"></i>
+
+                <h5 class="mt-3">
+                    Generated
+                </h5>
+
+                <h2>{{ generated }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+     Analytics Overview
+========================================== -->
+
+<h3 class="fw-bold mb-4">
+
+    <i class="bi bi-graph-up-arrow"></i>
+
+    Analytics Overview
+
+</h3>
+
+<div class="row mb-5">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-header bg-white">
+
+                <h5 class="fw-bold mb-0">
+                    Invoice Status
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="statusChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-header bg-white">
+
+                <h5 class="fw-bold mb-0">
+                    Distribution
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+     Recent Activity
+========================================== -->
+<div class="row">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-header bg-white">
+
+                <h5 class="fw-bold">
+
+                    Recent Activity
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3">
+
+                    ✅ Invoice Generated Successfully
+
+                </div>
+
+                <div class="mb-3">
+
+                    👤 Customer Added
+
+                </div>
+
+                <div class="mb-3">
+
+                    🏢 Vendor Added
+
+                </div>
+
+                <div class="mb-3">
+
+                    📄 Invoice Downloaded
+
+                </div>
+
+                <div class="mb-3">
+
+                    📧 Invoice Sent Successfully
+
+                </div>
+
+                <div>
+
+                    🤖 OCR Invoice Processed
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-header bg-white">
+
+                <h5 class="fw-bold">
+
+                    Today's Summary
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <p>
+
+                    Total Invoices
+
+                    <span class="float-end">
+
+                        {{ total }}
+
+                    </span>
+
+                </p>
+
+                <hr>
+
+                <p>
+
+                    Revenue
+
+                    <span class="float-end">
+
+                        ₹ {{ "%.2f"|format(revenue) }}
+
+                    </span>
+
+                </p>
+
+                <hr>
+
+                <p>
+
+                    Customers
+
+                    <span class="float-end">
+
+                        {{ customers }}
+
+                    </span>
+
+                </p>
+
+                <hr>
+
+                <p>
+
+                    Vendors
+
+                    <span class="float-end">
+
+                        {{ vendors }}
+
+                    </span>
+
+                </p>
+
+                <hr>
+
+                <p>
+
+                    Approved
+
+                    <span class="float-end text-success">
+
+                        {{ approved }}
+
+                    </span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<input
+type="hidden"
+id="approvedCount"
+value="{{ approved }}">
+
+<input
+type="hidden"
+id="pendingCount"
+value="{{ pending }}">
+
+<input
+type="hidden"
+id="rejectedCount"
+value="{{ rejected }}">
+
+{% endblock %}

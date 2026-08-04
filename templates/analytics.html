@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="d-flex">
+
+    {% include "sidebar.html" %}
+
+    <div class="content p-4">
+
+        <div class="container-fluid">
+
+            <div class="welcome-card mb-4">
+                <h2>
+                    <i class="bi bi-bar-chart-fill"></i>
+                    Analytics Dashboard
+                </h2>
+
+                <p class="text-muted">
+                    Enterprise Invoice Management and Document Retrieval System
+                </p>
+            </div>
+
+            <div class="row g-4 mb-4">
+
+                <div class="col-lg-2 col-md-4">
+                    <div class="card card-total"
+                         style="cursor:pointer"
+                         onclick="window.location='/search'">
+
+                        <div class="card-body text-center">
+
+                            <i class="bi bi-file-earmark-text fs-1"></i>
+
+                            <h6 class="mt-2">Total Invoices</h6>
+
+                            <h2>{{ data.total }}</h2>
+
+                            <small>Click to View</small>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+
+                    <div class="card card-approved"
+                         style="cursor:pointer"
+                         onclick="window.location='/search?status=Approved'">
+
+                        <div class="card-body text-center">
+
+                            <i class="bi bi-check-circle-fill fs-1"></i>
+
+                            <h6 class="mt-2">Approved</h6>
+
+                            <h2>{{ data.approved }}</h2>
+
+                            <small>Click to View</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+
+                    <div class="card card-pending"
+                         style="cursor:pointer"
+                         onclick="window.location='/search?status=Pending'">
+
+                        <div class="card-body text-center">
+
+                            <i class="bi bi-hourglass-split fs-1"></i>
+
+                            <h6 class="mt-2">Pending</h6>
+
+                            <h2>{{ data.pending }}</h2>
+
+                            <small>Click to View</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+
+                    <div class="card card-rejected"
+                         style="cursor:pointer"
+                         onclick="window.location='/search?status=Rejected'">
+
+                        <div class="card-body text-center">
+
+                            <i class="bi bi-x-circle-fill fs-1"></i>
+
+                            <h6 class="mt-2">Rejected</h6>
+
+                            <h2>{{ data.rejected }}</h2>
+
+                            <small>Click to View</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+
+                    <div class="card card-download"
+                         style="cursor:pointer"
+                         onclick="window.location='/history'">
+
+                        <div class="card-body text-center">
+
+                            <i class="bi bi-download fs-1"></i>
+
+                            <h6 class="mt-2">Downloads</h6>
+
+                            <h2>{{ data.downloads }}</h2>
+
+                            <small>View History</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+
+                    <div class="card card-top"
+                         style="cursor:pointer"
+                         onclick="window.location='/search?invoice_number={{ data.top_invoice }}'">
+
+                        <div class="card-body text-center">
+
+                            <i class="bi bi-trophy-fill fs-1"></i>
+
+                            <h6 class="mt-2">Top Invoice</h6>
+
+                            <h5>{{ data.top_invoice }}</h5>
+
+                            <small>{{ data.top_count }} Downloads</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-lg-6 mb-4">
+
+                    <div class="card shadow">
+
+                        <div class="card-header fw-bold">
+                            Invoice Status (Pie Chart)
+                        </div>
+
+                        <div class="card-body">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6 mb-4">
+
+                    <div class="card shadow">
+
+                        <div class="card-header fw-bold">
+                            Invoice Status (Bar Chart)
+                        </div>
+
+                        <div class="card-body">
+                            <canvas id="barChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    const values = [
+        Number("{{ data.approved }}"),
+        Number("{{ data.pending }}"),
+        Number("{{ data.rejected }}")
+    ];
+
+    const labels = [
+        "Approved",
+        "Pending",
+        "Rejected"
+    ];
+
+    new Chart(document.getElementById("pieChart"),{
+        type:"pie",
+        data:{
+            labels:labels,
+            datasets:[{
+                data:values,
+                backgroundColor:[
+                    "#198754",
+                    "#ffc107",
+                    "#dc3545"
+                ]
+            }]
+        }
+    });
+
+    new Chart(document.getElementById("barChart"),{
+        type:"bar",
+        data:{
+            labels:labels,
+            datasets:[{
+                label:"Invoices",
+                data:values,
+                backgroundColor:[
+                    "#198754",
+                    "#ffc107",
+                    "#dc3545"
+                ]
+            }]
+        },
+        options:{
+            responsive:true,
+            plugins:{
+                legend:{
+                    display:false
+                }
+            },
+            scales:{
+                y:{
+                    beginAtZero:true
+                }
+            }
+        }
+    });
+
+});
+
+</script>
+
+{% endblock %}

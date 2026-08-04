@@ -1,0 +1,118 @@
+<div class="sidebar">
+
+    <!-- Logo -->
+
+    <div class="sidebar-logo">
+
+        <div class="logo-circle">
+
+            <i class="bi bi-receipt-cutoff"></i>
+
+        </div>
+
+        <h3>InvoiceSphere</h3>
+
+        <p>Smart Enterprise Platform</p>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <div class="sidebar-menu">
+
+        <a href="/dashboard">
+            <i class="bi bi-grid-fill"></i>
+            Home
+        </a>
+
+        <div class="menu-title">
+
+            Invoice
+
+        </div>
+
+        <a href="/generate_invoice">
+            <i class="bi bi-file-earmark-plus"></i>
+            Generate Invoice
+        </a>
+
+        <a href="/generated_invoices">
+            <i class="bi bi-folder2-open"></i>
+            Generated Invoices
+        </a>
+
+        <a href="/ocr_upload">
+            <i class="bi bi-camera-fill"></i>
+            OCR Upload
+        </a>
+
+        <div class="menu-title">
+
+            Management
+
+        </div>
+
+        <a href="/customers">
+            <i class="bi bi-people-fill"></i>
+            Customers
+        </a>
+
+        <a href="/vendors">
+            <i class="bi bi-building"></i>
+            Vendors
+        </a>
+
+        <div class="menu-title">
+
+            Reports
+
+        </div>
+
+        <a href="/analytics">
+            <i class="bi bi-bar-chart-fill"></i>
+            Analytics
+        </a>
+
+        <a href="/history">
+            <i class="bi bi-clock-history"></i>
+            Download History
+        </a>
+
+        <div class="menu-title">
+
+            Account
+
+        </div>
+
+        <a href="/logout">
+            <i class="bi bi-box-arrow-right"></i>
+            Logout
+        </a>
+
+    </div>
+
+    <!-- User -->
+
+    <div class="sidebar-user">
+
+        <div class="user-avatar">
+
+            {{ session.get("user","U")[0]|upper }}
+
+        </div>
+
+        <div>
+
+            <small>Logged in as</small>
+
+            <strong>
+
+                {{ session.get("user","User") }}
+
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>

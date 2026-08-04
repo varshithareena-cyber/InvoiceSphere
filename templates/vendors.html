@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}Vendor Management{% endblock %}
+
+{% block content %}
+
+<div class="d-flex">
+
+    {% include "sidebar.html" %}
+
+    <div class="content p-4">
+
+        <div class="container-fluid">
+
+            <div class="welcome-card mb-4">
+
+                <h2>
+                    <i class="bi bi-building-fill"></i>
+                    Vendor Management
+                </h2>
+
+                <p class="text-muted">
+                    Add, Search and Manage Vendors
+                </p>
+
+            </div>
+
+            <!-- Add Vendor -->
+
+            <div class="card shadow mb-4">
+
+                <div class="card-header fw-bold">
+                    Add Vendor
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        <div class="row">
+
+                            <div class="col-md-4 mb-3">
+                                <label>Vendor Name</label>
+                                <input type="text" class="form-control" name="VendorName" required>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label>Company Name</label>
+                                <input type="text" class="form-control" name="CompanyName">
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label>Email</label>
+                                <input type="email" class="form-control" name="Email">
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label>Phone</label>
+                                <input type="text" class="form-control" name="Phone">
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label>GST Number</label>
+                                <input type="text" class="form-control" name="GSTNumber">
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label>City</label>
+                                <input type="text" class="form-control" name="City">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label>State</label>
+                                <input type="text" class="form-control" name="State">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label>Pincode</label>
+                                <input type="text" class="form-control" name="Pincode">
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label>Address</label>
+                                <textarea class="form-control" rows="3" name="Address"></textarea>
+                            </div>
+
+                        </div>
+
+                        <button class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i>
+                            Add Vendor
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- Vendor List -->
+
+            <div class="card shadow">
+
+                <div class="card-header d-flex justify-content-between align-items-center">
+
+                    <span class="fw-bold">
+                        Vendor List
+                    </span>
+
+                    <form method="GET" class="d-flex">
+
+                        <input
+                            type="text"
+                            class="form-control me-2"
+                            name="search"
+                            placeholder="Search Vendor">
+
+                        <button class="btn btn-success">
+                            Search
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover">
+
+                            <thead class="table-primary">
+
+                                <tr>
+
+                                    <th>ID</th>
+                                    <th>Vendor</th>
+                                    <th>Company</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>GST</th>
+                                    <th>City</th>
+                                    <th>Delete</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            {% for vendor in vendors %}
+
+                                <tr>
+
+                                    <td>{{ vendor.VendorID }}</td>
+
+                                    <td>{{ vendor.VendorName }}</td>
+
+                                    <td>{{ vendor.CompanyName }}</td>
+
+                                    <td>{{ vendor.Email }}</td>
+
+                                    <td>{{ vendor.Phone }}</td>
+
+                                    <td>{{ vendor.GSTNumber }}</td>
+
+                                    <td>{{ vendor.City }}</td>
+
+                                    <td>
+
+                                        <a href="/vendor/delete/{{ vendor.VendorID }}"
+                                           class="btn btn-danger btn-sm"
+                                           onclick="return confirm('Delete this vendor?')">
+
+                                            <i class="bi bi-trash"></i>
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            {% else %}
+
+                                <tr>
+
+                                    <td colspan="8" class="text-center">
+
+                                        No Vendors Found
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,48 +1,44 @@
-# InvoiceSphere – Smart Enterprise Invoice Management Platform
+# InvoiceSphere – Invoice Management Application
 
-InvoiceSphere is a web-based invoice management application developed using Python Flask and MySQL. It helps users manage, search, view, download, generate and analyze invoices through a centralized platform.
+InvoiceSphere is a web-based invoice management application developed to simplify invoice handling and provide a centralized platform for searching, viewing, downloading, generating and analyzing invoices.
 
 ## Key Features
 
-- **Invoice Management:** Search and manage invoices using invoice numbers and vendor names.
+- **Invoice Search:** Search invoices using invoice numbers and vendor names.
 - **Invoice Preview:** View invoice documents before downloading.
-- **Invoice Download:** Download selected invoices in TIFF format.
+- **Invoice Download:** Select and download invoices in TIFF format.
 - **Invoice Generation:** Generate invoices through the application.
-- **OCR Processing:** Extract information from invoice documents using Optical Character Recognition.
-- **Analytics Dashboard:** View invoice statistics and analytical insights.
+- **Analytics Dashboard:** View invoice statistics and analytical information.
 - **Invoice Comparison:** Compare invoice information.
-- **Download History:** Track invoice download activities.
-- **Email Integration:** Gmail SMTP configuration for email functionality.
+- **Download History:** View previous invoice download activities.
 
 ## Technology Stack
 
-| Component | Technologies |
+| Component | Technology |
 |---|---|
 | Frontend | HTML, CSS, Bootstrap, JavaScript |
 | Backend | Python, Flask |
 | Database | MySQL |
-| ORM | SQLAlchemy |
-| OCR | Python OCR libraries |
+| Database ORM | SQLAlchemy |
 | Cloud Platform | AWS EC2 |
-| Server | Ubuntu, Gunicorn, Nginx |
-| Development Tool | Visual Studio Code |
+| Operating System | Ubuntu |
+| Code Editor | Visual Studio Code |
 
 ## Project Structure
 
 ```text
 InvoiceSphere/
 │
+├── database/
 ├── routes/
 ├── services/
-├── templates/
 ├── static/
-├── database/
+├── templates/
 ├── utils/
 ├── app.py
 ├── config.py
 ├── extensions.py
 ├── requirements.txt
-├── create_tables.py
 └── README.md
 ```
 
@@ -61,14 +57,14 @@ cd InvoiceSphere
 python -m venv venv
 ```
 
-Activate it:
+Activate the environment:
 
-**Windows:**
+**Windows**
 ```bash
 venv\Scripts\activate
 ```
 
-**Linux/macOS:**
+**Ubuntu/Linux**
 ```bash
 source venv/bin/activate
 ```
@@ -81,20 +77,9 @@ pip install -r requirements.txt
 
 ### 4. Configure environment variables
 
-Create a `.env` file in the project root and configure the following variables:
+Create a `.env` file in the project directory and configure the required database and application settings.
 
-```env
-SECRET_KEY=your_secret_key
-DB_HOST=localhost
-DB_PORT=3306
-DB_NAME=your_database_name
-DB_USER=your_database_user
-DB_PASSWORD=your_database_password
-MAIL_USERNAME=your_email
-MAIL_PASSWORD=your_email_app_password
-```
-
-Use your own database and email configuration. Never upload the `.env` file or real credentials to GitHub.
+Do not upload real passwords or secret keys to GitHub.
 
 ### 5. Run the application
 
@@ -102,22 +87,16 @@ Use your own database and email configuration. Never upload the `.env` file or r
 python app.py
 ```
 
-Open your browser and visit:
+Open the application in your browser at:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## Security
-
-- Application credentials are managed through environment variables.
-- Sensitive configuration files are excluded from Git tracking.
-- Database access is configured through SQLAlchemy.
-
 ## Author
 
 **Varshitha**
 
-MCA Graduate | Python | Flask | MySQL | Web Development
+Master of Computer Applications (MCA)
 
-GitHub: [varshithareena-cyber](https://github.com/varshithareena-cyber)
+GitHub: https://github.com/varshithareena-cyber

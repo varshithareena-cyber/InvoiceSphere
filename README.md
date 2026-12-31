@@ -93,6 +93,20 @@ Open the application in your browser at:
 http://127.0.0.1:5000
 ```
 
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Generated Invoices
+![Generated Invoices](screenshots/generated-invoices.png)
+
+### Invoice Generation
+![Invoice Generation](screenshots/invoice-generation.png)
+
+### Analytics Dashboard
+![Analytics Dashboard](screenshots/analytics.png)
+
 ## Author
 
 **Varshitha**

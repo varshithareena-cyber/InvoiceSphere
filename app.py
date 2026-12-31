@@ -25,6 +25,7 @@ from routes.view_invoice_routes import view_invoice_bp
 from routes.pdf_routes import pdf_bp
 from routes.email_routes import email_bp
 from routes.ocr_routes import ocr_bp
+from routes.intelligence_routes import intelligence_bp
 print("OCR Blueprint Imported Successfully")
 
 # ==========================
@@ -62,6 +63,7 @@ app.register_blueprint(view_invoice_bp)
 app.register_blueprint(pdf_bp)
 app.register_blueprint(email_bp)
 app.register_blueprint(ocr_bp)
+app.register_blueprint(intelligence_bp)
 # ==========================
 # Debug Routes
 # ==========================
@@ -78,4 +80,4 @@ def open_browser():
 
 if __name__ == "__main__":
     Timer(1, open_browser).start()
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)

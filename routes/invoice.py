@@ -4,13 +4,15 @@ from flask import (
     request,
     session,
     redirect,
-    url_for,
-    send_from_directory
+    url_for
 )
 
-import os
+from services.invoice_service import (
+    search_invoices,
+    search_invoices_by_status,
+    get_all_invoices
+)
 
-from services.invoice_service import search_invoices
 
 invoice_bp = Blueprint("invoice_bp", __name__)
 
@@ -21,53 +23,55 @@ def search():
     if "user" not in session:
         return redirect(url_for("auth_bp.login"))
 
-    invoice_number = request.args.get("invoice_number", "")
-    vendor_name = ""
-    company_code = ""
-    status = request.args.get("status", "All")
+    invoice_number = ""
+    status = ""
+    invoices = []
 
-    invoices = search_invoices(
-        invoice_number,
-        vendor_name,
-        company_code,
-        status
-    )
+    # ==========================
+    # POST - Invoice Number Search
+    # ==========================
 
     if request.method == "POST":
 
-        invoice_number = request.form.get("invoice_number", "")
-        vendor_name = request.form.get("vendor_name", "")
-        company_code = request.form.get("company_code", "")
-        status = request.form.get("status", "All")
+        invoice_number = request.form.get(
+            "invoice_number",
+            ""
+        ).strip()
 
-        invoices = search_invoices(
-            invoice_number,
-            vendor_name,
-            company_code,
-            status
-        )
+        if invoice_number:
+            invoices = search_invoices(invoice_number)
+
+    # ==========================
+    # GET - Dashboard Card Search
+    # ==========================
+
+    elif request.method == "GET":
+
+        status = request.args.get(
+            "status",
+            ""
+        ).strip()
+
+        invoice_number = request.args.get(
+            "invoice_number",
+            ""
+        ).strip()
+
+        # Total Invoices
+        if status == "All":
+            invoices = get_all_invoices()
+
+        # Approved / Pending / Rejected
+        elif status:
+            invoices = search_invoices_by_status(status)
+
+        # Top Invoice
+        elif invoice_number:
+            invoices = search_invoices(invoice_number)
 
     return render_template(
         "search.html",
         invoices=invoices,
         invoice_number=invoice_number,
-        vendor_name=vendor_name,
-        company_code=company_code,
         status=status
-    )
-
-
-@invoice_bp.route("/preview/<invoice_number>")
-def preview(invoice_number):
-
-    if "user" not in session:
-        return redirect(url_for("auth_bp.login"))
-
-    pdf_folder = os.path.join("static", "invoices")
-
-    filename = invoice_number + ".pdf"
-
-    return send_from_directory(
-        pdf_folder,
-        filename
     )

@@ -7,40 +7,61 @@ def get_dashboard_analytics():
     result = {}
 
     # -----------------------------
-    # Dashboard Cards
+    # Invoice Statistics
     # -----------------------------
 
     result["total"] = db.session.execute(
-        text("SELECT COUNT(*) FROM invoicedetails")
+        text("SELECT COUNT(*) FROM invoice_header")
     ).scalar()
 
     result["approved"] = db.session.execute(
-        text("SELECT COUNT(*) FROM invoicedetails WHERE Status='Approved'")
+        text(
+            "SELECT COUNT(*) FROM invoice_header "
+            "WHERE Status='Approved'"
+        )
     ).scalar()
 
     result["pending"] = db.session.execute(
-        text("SELECT COUNT(*) FROM invoicedetails WHERE Status='Pending'")
+        text(
+            "SELECT COUNT(*) FROM invoice_header "
+            "WHERE Status='Pending'"
+        )
     ).scalar()
 
     result["rejected"] = db.session.execute(
-        text("SELECT COUNT(*) FROM invoicedetails WHERE Status='Rejected'")
+        text(
+            "SELECT COUNT(*) FROM invoice_header "
+            "WHERE Status='Rejected'"
+        )
     ).scalar()
+
+    # -----------------------------
+    # Downloads
+    # -----------------------------
 
     result["downloads"] = db.session.execute(
         text("SELECT COUNT(*) FROM downloadhistory")
     ).scalar()
 
     # -----------------------------
-    # NEW ERP Dashboard Cards
+    # Customers
     # -----------------------------
 
     result["customers"] = db.session.execute(
         text("SELECT COUNT(*) FROM customers")
     ).scalar()
 
+    # -----------------------------
+    # Vendors
+    # -----------------------------
+
     result["vendors"] = db.session.execute(
         text("SELECT COUNT(*) FROM vendors")
     ).scalar()
+
+    # -----------------------------
+    # Generated Invoices
+    # -----------------------------
 
     result["generated"] = db.session.execute(
         text("SELECT COUNT(*) FROM invoice_header")
@@ -80,8 +101,10 @@ def get_dashboard_analytics():
             MONTH(InvoiceDate) AS month_no,
             MONTHNAME(InvoiceDate) AS month_name,
             COUNT(*) AS total
-        FROM invoicedetails
-        GROUP BY MONTH(InvoiceDate), MONTHNAME(InvoiceDate)
+        FROM invoice_header
+        GROUP BY
+            MONTH(InvoiceDate),
+            MONTHNAME(InvoiceDate)
         ORDER BY MONTH(InvoiceDate)
 
     """)).fetchall()
@@ -91,21 +114,11 @@ def get_dashboard_analytics():
 
     # -----------------------------
     # Company Wise Distribution
+    # invoice_header has no CompanyCode
     # -----------------------------
 
-    companies = db.session.execute(text("""
-
-        SELECT
-            CompanyCode,
-            COUNT(*) AS total
-        FROM invoicedetails
-        GROUP BY CompanyCode
-        ORDER BY CompanyCode
-
-    """)).fetchall()
-
-    result["company_labels"] = [row[0] for row in companies]
-    result["company_total"] = [row[1] for row in companies]
+    result["company_labels"] = []
+    result["company_total"] = []
 
     # -----------------------------
     # Top Vendors
@@ -114,17 +127,24 @@ def get_dashboard_analytics():
     top_vendors = db.session.execute(text("""
 
         SELECT
-            VendorName,
+            vendors.VendorName,
             COUNT(*) AS total
-        FROM invoicedetails
-        GROUP BY VendorName
+        FROM invoice_header
+        JOIN vendors
+            ON invoice_header.VendorID = vendors.VendorID
+        GROUP BY vendors.VendorName
         ORDER BY total DESC
         LIMIT 5
 
     """)).fetchall()
 
-    result["vendor_labels"] = [row[0] for row in top_vendors]
-    result["vendor_total"] = [row[1] for row in top_vendors]
+    result["vendor_labels"] = [
+        row[0] for row in top_vendors
+    ]
+
+    result["vendor_total"] = [
+        row[1] for row in top_vendors
+    ]
 
     # -----------------------------
     # Recent Downloads

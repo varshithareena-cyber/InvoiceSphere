@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Invoice Intelligence{% endblock %}
+
+{% block content %}
+
+<div class="d-flex">
+
+    {% include "sidebar.html" %}
+
+    <div class="content p-4">
+
+        <div class="container-fluid">
+
+            <!-- Header -->
+
+            <div class="welcome-card mb-4">
+
+                <h2>
+                    <i class="bi bi-cpu-fill"></i>
+                    Smart Invoice Intelligence
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Analyze invoices to detect similar or potentially duplicate records.
+                </p>
+
+            </div>
+
+
+            <!-- Information Cards -->
+
+            <div class="row mb-4">
+
+                <div class="col-md-4 mb-3">
+
+                    <div class="card shadow h-100">
+
+                        <div class="card-body">
+
+                            <h5>
+                                <i class="bi bi-files"></i>
+                                Duplicate Detection
+                            </h5>
+
+                            <p class="text-muted mb-0">
+                                Find invoices with similar vendor, customer,
+                                amount and date patterns.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4 mb-3">
+
+                    <div class="card shadow h-100">
+
+                        <div class="card-body">
+
+                            <h5>
+                                <i class="bi bi-bar-chart-line"></i>
+                                Similarity Score
+                            </h5>
+
+                            <p class="text-muted mb-0">
+                                Compare invoices and calculate a similarity
+                                score based on multiple factors.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4 mb-3">
+
+                    <div class="card shadow h-100">
+
+                        <div class="card-body">
+
+                            <h5>
+                                <i class="bi bi-search"></i>
+                                Smart Comparison
+                            </h5>
+
+                            <p class="text-muted mb-0">
+                                Review similar invoices before making
+                                approval or rejection decisions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Invoice List -->
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <h5 class="mb-0">
+
+                            <i class="bi bi-receipt"></i>
+                            Select an Invoice to Analyze
+
+                        </h5>
+
+                        <span class="badge bg-primary">
+
+                            {{ invoices|length }} Invoices
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead class="table-primary">
+
+                                <tr>
+
+                                    <th>Invoice Number</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th class="text-center">
+                                        Analysis
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% if invoices %}
+
+                                    {% for invoice in invoices %}
+
+                                    <tr>
+
+                                        <td>
+
+                                            <strong>
+                                                {{ invoice.InvoiceNumber }}
+                                            </strong>
+
+                                        </td>
+
+                                        <td>
+                                            {{ invoice.InvoiceDate }}
+                                        </td>
+
+                                        <td>
+                                            ₹ {{ invoice.GrandTotal }}
+                                        </td>
+
+                                        <td>
+
+                                            {% if invoice.Status == "Approved" %}
+
+                                                <span class="badge bg-success">
+                                                    Approved
+                                                </span>
+
+                                            {% elif invoice.Status == "Rejected" %}
+
+                                                <span class="badge bg-danger">
+                                                    Rejected
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="badge bg-warning text-dark">
+                                                    Pending
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td class="text-center">
+
+                                            <a
+                                                href="/intelligence/analyze/{{ invoice.InvoiceID }}"
+                                                class="btn btn-primary btn-sm">
+
+                                                <i class="bi bi-cpu"></i>
+                                                Analyze
+
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+
+                                    {% endfor %}
+
+                                {% else %}
+
+                                    <tr>
+
+                                        <td colspan="5"
+                                            class="text-center text-muted py-4">
+
+                                            No generated invoices available
+                                            for analysis.
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endif %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

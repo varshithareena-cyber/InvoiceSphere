@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+
+{% block title %}Invoice Intelligence Analysis{% endblock %}
+
+{% block content %}
+
+<div class="d-flex">
+
+    {% include "sidebar.html" %}
+
+    <div class="content p-4">
+
+        <div class="container-fluid">
+
+            <!-- Page Header -->
+
+            <div class="welcome-card mb-4">
+
+                <h2>
+                    <i class="bi bi-cpu-fill"></i>
+                    Invoice Intelligence Analysis
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Smart similarity and duplicate analysis for the selected invoice.
+                </p>
+
+            </div>
+
+
+            {% if current_invoice %}
+
+            <!-- Selected Invoice -->
+
+            <div class="card shadow mb-4">
+
+                <div class="card-body">
+
+                    <h5 class="mb-3">
+                        <i class="bi bi-file-earmark-text"></i>
+                        Selected Invoice
+                    </h5>
+
+                    <div class="row">
+
+                        <div class="col-md-3 mb-3">
+
+                            <strong>Invoice Number</strong><br>
+
+                            {{ current_invoice.InvoiceNumber }}
+
+                        </div>
+
+
+                        <div class="col-md-3 mb-3">
+
+                            <strong>Invoice Date</strong><br>
+
+                            {{ current_invoice.InvoiceDate }}
+
+                        </div>
+
+
+                        <div class="col-md-3 mb-3">
+
+                            <strong>Grand Total</strong><br>
+
+                            ₹ {{ current_invoice.GrandTotal }}
+
+                        </div>
+
+
+                        <div class="col-md-3 mb-3">
+
+                            <strong>Status</strong><br>
+
+                            {% if current_invoice.Status == "Approved" %}
+
+                                <span class="badge bg-success">
+                                    Approved
+                                </span>
+
+                            {% elif current_invoice.Status == "Rejected" %}
+
+                                <span class="badge bg-danger">
+                                    Rejected
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Analysis Results -->
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h5 class="mb-4">
+
+                        <i class="bi bi-search"></i>
+                        Similar Invoice Analysis
+
+                    </h5>
+
+
+                    {% if similar_invoices %}
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead class="table-primary">
+
+                                <tr>
+
+                                    <th>Similar Invoice</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Similarity Score</th>
+                                    <th>Similarity Level</th>
+                                    <th>Reasons</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for item in similar_invoices %}
+
+                                <tr>
+
+                                    <!-- Invoice Number -->
+
+                                    <td>
+
+                                        <strong>
+                                            {{ item.invoice.InvoiceNumber }}
+                                        </strong>
+
+                                    </td>
+
+
+                                    <!-- Date -->
+
+                                    <td>
+
+                                        {{ item.invoice.InvoiceDate }}
+
+                                    </td>
+
+
+                                    <!-- Amount -->
+
+                                    <td>
+
+                                        ₹ {{ item.invoice.GrandTotal }}
+
+                                    </td>
+
+
+                                    <!-- Similarity Score -->
+
+                                    <td>
+
+                                        {% if item.score >= 70 %}
+
+                                            <span class="badge bg-danger">
+                                                {{ item.score }}%
+                                            </span>
+
+                                        {% elif item.score >= 40 %}
+
+                                            <span class="badge bg-warning text-dark">
+                                                {{ item.score }}%
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge bg-info text-dark">
+                                                {{ item.score }}%
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- Similarity Level -->
+
+                                    <td>
+
+                                        {% if item.score >= 70 %}
+
+                                            <span class="badge bg-danger">
+                                                High Duplicate Possibility
+                                            </span>
+
+                                        {% elif item.score >= 40 %}
+
+                                            <span class="badge bg-warning text-dark">
+                                                Medium Similarity
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge bg-success">
+                                                Low Similarity
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- Reasons -->
+
+                                    <td>
+
+                                        {% for reason in item.reasons %}
+
+                                            <span class="badge bg-light text-dark border me-1">
+                                                {{ reason }}
+                                            </span>
+
+                                        {% endfor %}
+
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    {% else %}
+
+                    <div class="text-center py-5">
+
+                        <i class="bi bi-check-circle-fill fs-1 text-success"></i>
+
+                        <h5 class="mt-3">
+                            No Similar Invoices Found
+                        </h5>
+
+                        <p class="text-muted">
+
+                            No significant similarity was detected with other
+                            generated invoices.
+
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- Back Button -->
+
+            <div class="mt-4">
+
+                <a href="/intelligence"
+                   class="btn btn-secondary">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Intelligence
+
+                </a>
+
+            </div>
+
+
+            {% else %}
+
+            <div class="alert alert-danger">
+
+                Invoice not found.
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

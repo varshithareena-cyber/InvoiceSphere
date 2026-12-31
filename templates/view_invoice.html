@@ -197,7 +197,27 @@
 
 </a>
 </a>
+{% if inv.Status == "Pending" %}
 
+<a href="/approve_invoice/{{ inv.InvoiceID }}"
+   class="btn btn-success">
+
+    <i class="bi bi-check-circle-fill"></i>
+
+    Approve
+
+</a>
+
+<a href="/reject_invoice/{{ inv.InvoiceID }}"
+   class="btn btn-danger">
+
+    <i class="bi bi-x-circle-fill"></i>
+
+    Reject
+
+</a>
+
+{% endif %}
 {% if inv.PaymentStatus != "Paid" %}
 
 <a href="/mark_paid/{{ inv.InvoiceID }}"

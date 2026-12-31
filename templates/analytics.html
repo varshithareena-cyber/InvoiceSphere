@@ -23,12 +23,18 @@
                 </p>
             </div>
 
-            <div class="row g-4 mb-4">
 
-                <div class="col-lg-2 col-md-4">
-                    <div class="card card-total"
+            <!-- Analytics Cards -->
+
+            <div class="row row-cols-1 row-cols-md-3 row-cols-lg-5 g-4 mb-4">
+
+                <!-- Total Invoices -->
+
+                <div class="col">
+
+                    <div class="card card-total h-100"
                          style="cursor:pointer"
-                         onclick="window.location='/search'">
+                         onclick="window.location='/search?status=All'">
 
                         <div class="card-body text-center">
 
@@ -43,11 +49,15 @@
                         </div>
 
                     </div>
+
                 </div>
 
-                <div class="col-lg-2 col-md-4">
 
-                    <div class="card card-approved"
+                <!-- Approved -->
+
+                <div class="col">
+
+                    <div class="card card-approved h-100"
                          style="cursor:pointer"
                          onclick="window.location='/search?status=Approved'">
 
@@ -67,9 +77,12 @@
 
                 </div>
 
-                <div class="col-lg-2 col-md-4">
 
-                    <div class="card card-pending"
+                <!-- Pending -->
+
+                <div class="col">
+
+                    <div class="card card-pending h-100"
                          style="cursor:pointer"
                          onclick="window.location='/search?status=Pending'">
 
@@ -89,9 +102,12 @@
 
                 </div>
 
-                <div class="col-lg-2 col-md-4">
 
-                    <div class="card card-rejected"
+                <!-- Rejected -->
+
+                <div class="col">
+
+                    <div class="card card-rejected h-100"
                          style="cursor:pointer"
                          onclick="window.location='/search?status=Rejected'">
 
@@ -111,9 +127,12 @@
 
                 </div>
 
-                <div class="col-lg-2 col-md-4">
 
-                    <div class="card card-download"
+                <!-- Downloads -->
+
+                <div class="col">
+
+                    <div class="card card-download h-100"
                          style="cursor:pointer"
                          onclick="window.location='/history'">
 
@@ -133,29 +152,10 @@
 
                 </div>
 
-                <div class="col-lg-2 col-md-4">
-
-                    <div class="card card-top"
-                         style="cursor:pointer"
-                         onclick="window.location='/search?invoice_number={{ data.top_invoice }}'">
-
-                        <div class="card-body text-center">
-
-                            <i class="bi bi-trophy-fill fs-1"></i>
-
-                            <h6 class="mt-2">Top Invoice</h6>
-
-                            <h5>{{ data.top_invoice }}</h5>
-
-                            <small>{{ data.top_count }} Downloads</small>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
             </div>
+
+
+            <!-- Charts -->
 
             <div class="row">
 
@@ -174,6 +174,7 @@
                     </div>
 
                 </div>
+
 
                 <div class="col-lg-6 mb-4">
 
@@ -200,6 +201,7 @@
 </div>
 
 {% endblock %}
+
 
 {% block scripts %}
 

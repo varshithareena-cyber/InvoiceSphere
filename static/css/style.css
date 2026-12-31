@@ -354,3 +354,9 @@ body{
     scrollbar-width:thin;
     scrollbar-color:#35508c transparent;
 }
+.flash-container {
+    margin-left: 350px !important;
+    margin-right: 30px;
+    width: auto !important;
+    padding-top: 20px;
+}

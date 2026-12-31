@@ -2,12 +2,7 @@ from flask import Blueprint, render_template, redirect, url_for, session
 from sqlalchemy import func
 
 from database.db import db
-from database.models import (
-    Invoice,
-    Customer,
-    Vendor,
-    InvoiceHeader
-)
+from database.models import Customer, Vendor, InvoiceHeader
 
 dashboard_bp = Blueprint("dashboard_bp", __name__)
 
@@ -22,17 +17,17 @@ def dashboard():
     # Dashboard Statistics
     # =========================
 
-    total = Invoice.query.count()
+    total = InvoiceHeader.query.count()
 
-    approved = Invoice.query.filter_by(
+    approved = InvoiceHeader.query.filter_by(
         Status="Approved"
     ).count()
 
-    pending = Invoice.query.filter_by(
+    pending = InvoiceHeader.query.filter_by(
         Status="Pending"
     ).count()
 
-    rejected = Invoice.query.filter_by(
+    rejected = InvoiceHeader.query.filter_by(
         Status="Rejected"
     ).count()
 
@@ -58,27 +53,15 @@ def dashboard():
     # =========================
 
     return render_template(
-
         "dashboard.html",
-
         username=session["user"],
-
         role=session["role"],
-
         total=total,
-
         approved=approved,
-
         pending=pending,
-
         rejected=rejected,
-
         customers=customers,
-
         vendors=vendors,
-
         generated=generated,
-
         revenue=revenue
-
     )

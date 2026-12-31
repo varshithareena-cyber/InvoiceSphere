@@ -50,7 +50,6 @@
                                 <label>Company Name</label>
                                 <input type="text" class="form-control" name="CompanyName">
                             </div>
-
                             <div class="col-md-4 mb-3">
                                 <label>Email</label>
                                 <input type="email" class="form-control" name="Email">
@@ -58,7 +57,14 @@
 
                             <div class="col-md-4 mb-3">
                                 <label>Phone</label>
-                                <input type="text" class="form-control" name="Phone">
+                                <input type="tel"
+       name="Phone"
+       class="form-control"
+       inputmode="numeric"
+       pattern="[0-9]{10}"
+       maxlength="10"
+       minlength="10"
+       oninput="this.value = this.value.replace(/[^0-9]/g, '')">
                             </div>
 
                             <div class="col-md-4 mb-3">

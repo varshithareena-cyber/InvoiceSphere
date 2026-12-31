@@ -4,7 +4,8 @@ from flask import (
     request,
     redirect,
     url_for,
-    session
+    session,
+    flash
 )
 
 from datetime import date
@@ -16,17 +17,23 @@ from services.invoice_generation_service import (
     save_invoice_header
 )
 
+
 invoice_generation_bp = Blueprint(
     "invoice_generation_bp",
     __name__
 )
 
 
-@invoice_generation_bp.route("/generate_invoice", methods=["GET", "POST"])
+@invoice_generation_bp.route(
+    "/generate_invoice",
+    methods=["GET", "POST"]
+)
 def generate_invoice():
 
     if "user" not in session:
-        return redirect(url_for("auth_bp.login"))
+        return redirect(
+            url_for("auth_bp.login")
+        )
 
     invoice_number = generate_invoice_number()
 
@@ -54,11 +61,35 @@ def generate_invoice():
 
         }
 
-        save_invoice_header(data)
+        result = save_invoice_header(data)
 
-        return redirect(url_for(
-            "invoice_generation_bp.generate_invoice"
-        ))
+        if not result["success"]:
+
+            duplicate = result["duplicate"]
+
+            flash(
+                f"Duplicate Invoice Detected! "
+                f"Invoice {duplicate.InvoiceNumber} already exists "
+                f"with the same customer, vendor and total amount.",
+                "danger"
+            )
+
+            return redirect(
+                url_for(
+                    "invoice_generation_bp.generate_invoice"
+                )
+            )
+
+        flash(
+            "Invoice generated successfully!",
+            "success"
+        )
+
+        return redirect(
+            url_for(
+                "invoice_generation_bp.generate_invoice"
+            )
+        )
 
     return render_template(
 

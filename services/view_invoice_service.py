@@ -72,3 +72,43 @@ def mark_invoice_paid(invoice_id):
         return True
 
     return False
+# ==========================
+# Approve Invoice
+# ==========================
+
+def approve_invoice(invoice_id):
+
+    invoice = InvoiceHeader.query.filter_by(
+        InvoiceID=invoice_id
+    ).first()
+
+    if invoice:
+
+        invoice.Status = "Approved"
+
+        db.session.commit()
+
+        return True
+
+    return False
+
+
+# ==========================
+# Reject Invoice
+# ==========================
+
+def reject_invoice(invoice_id):
+
+    invoice = InvoiceHeader.query.filter_by(
+        InvoiceID=invoice_id
+    ).first()
+
+    if invoice:
+
+        invoice.Status = "Rejected"
+
+        db.session.commit()
+
+        return True
+
+    return False

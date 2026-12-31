@@ -59,27 +59,64 @@ def get_vendors():
 
 
 # ==========================
+# Check Duplicate Invoice
+# ==========================
+
+def find_duplicate_invoice(data):
+
+    duplicate = InvoiceHeader.query.filter(
+
+        InvoiceHeader.CustomerID == int(
+            data["CustomerID"]
+        ),
+
+        InvoiceHeader.VendorID == int(
+            data["VendorID"]
+        ),
+
+        InvoiceHeader.GrandTotal == data["GrandTotal"]
+
+    ).first()
+
+    return duplicate
+
+
+# ==========================
 # Save Invoice Header
 # ==========================
 
 def save_invoice_header(data):
 
+    # Check whether a similar invoice
+    # already exists before saving
+
+    duplicate = find_duplicate_invoice(data)
+
+    if duplicate:
+
+        return {
+            "success": False,
+            "duplicate": duplicate
+        }
+
     # Convert form date string to Python date
+
     invoice_date = datetime.strptime(
         data["InvoiceDate"],
         "%Y-%m-%d"
     ).date()
 
     # Due date = Invoice Date + 30 days
+
     due_date = invoice_date + timedelta(days=30)
 
     invoice = InvoiceHeader(
 
         InvoiceNumber=data["InvoiceNumber"],
 
-        CustomerID=data["CustomerID"],
+        CustomerID=int(data["CustomerID"]),
 
-        VendorID=data["VendorID"],
+        VendorID=int(data["VendorID"]),
 
         InvoiceDate=invoice_date,
 
@@ -102,7 +139,10 @@ def save_invoice_header(data):
     db.session.add(invoice)
     db.session.commit()
 
-    return invoice.InvoiceID
+    return {
+        "success": True,
+        "invoice_id": invoice.InvoiceID
+    }
 
 
 # ==========================

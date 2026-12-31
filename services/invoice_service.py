@@ -1,27 +1,26 @@
-from database.models import Invoice
+from database.models import InvoiceHeader
 
 
-def search_invoices(invoice_number, vendor_name, company_code, status):
-    query = Invoice.query
+def search_invoices(invoice_number):
 
-    if invoice_number:
-        query = query.filter(
-            Invoice.InvoiceNumber.like(f"%{invoice_number}%")
+    return InvoiceHeader.query.filter(
+        InvoiceHeader.InvoiceNumber.like(
+            f"%{invoice_number}%"
         )
+    ).all()
 
-    if vendor_name:
-        query = query.filter(
-            Invoice.VendorName.like(f"%{vendor_name}%")
-        )
 
-    if company_code:
-        query = query.filter(
-            Invoice.CompanyCode.like(f"%{company_code}%")
-        )
+def search_invoices_by_status(status):
 
-    if status and status != "All":
-        query = query.filter(
-            Invoice.Status == status
-        )
+    return InvoiceHeader.query.filter(
+        InvoiceHeader.Status == status
+    ).order_by(
+        InvoiceHeader.InvoiceID.desc()
+    ).all()
 
-    return query.all()
+
+def get_all_invoices():
+
+    return InvoiceHeader.query.order_by(
+        InvoiceHeader.InvoiceID.desc()
+    ).all()

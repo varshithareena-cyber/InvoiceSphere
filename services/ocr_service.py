@@ -1,26 +1,19 @@
 import cv2
-import easyocr
+import pytesseract
+import numpy as np
 
 from services.invoice_parser import parse_invoice
 
-# Load EasyOCR model once
-reader = easyocr.Reader(['en'], gpu=False)
-
 
 def preprocess_image(image_path):
-    """
-    Improve image quality before OCR.
-    """
 
     image = cv2.imread(image_path)
 
     if image is None:
         return image_path
 
-    # Convert to grayscale
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
-    # Enlarge image
     gray = cv2.resize(
         gray,
         None,
@@ -29,22 +22,18 @@ def preprocess_image(image_path):
         interpolation=cv2.INTER_CUBIC
     )
 
-    # Reduce noise
     gray = cv2.GaussianBlur(gray, (3, 3), 0)
 
-    # Sharpen image
-    kernel = [
+    kernel = np.array([
         [0, -1, 0],
         [-1, 5, -1],
         [0, -1, 0]
-    ]
-
-    import numpy as np
+    ])
 
     sharpen = cv2.filter2D(
         gray,
         -1,
-        np.array(kernel)
+        kernel
     )
 
     processed_path = image_path.replace(".", "_processed.")
@@ -61,10 +50,9 @@ def extract_invoice_details(image_path):
 
     processed_image = preprocess_image(image_path)
 
-    result = reader.readtext(processed_image)
-
-    text = "\n".join(
-        [item[1] for item in result]
+    text = pytesseract.image_to_string(
+        processed_image,
+        lang="eng"
     )
 
     invoice = parse_invoice(text)
